@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brayo Trading Center — Orange & Black</title>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Reset and base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+
+        body {
+            background: #f5f5f5;
+            color: #111111;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            background: #000000;
+            color: white;
+            padding: 18px 0;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.4);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 3px solid #ff6a00;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            text-decoration: none;
+            color: white;
+        }
+
+        .logo i {
+            font-size: 2rem;
+            color: #ff6a00;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: #ff6a00;
+            font-weight: 300;
+        }
+
+        nav a {
+            color: #e0e0e0;
+            text-decoration: none;
+            margin-left: 28px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: #ff6a00;
+        }
+
+        nav a i {
+            margin-right: 6px;
+            font-size: 0.9rem;
+        }
+
+        /* ===== ANIMATED BUTTONS ===== */
+        .btn-animated {
+            position: relative;
+            overflow: hidden;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 16px 38px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1.05rem;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            letter-spacing: 0.3px;
+            z-index: 1;
+            background: #000000;
+            color: white;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .btn-animated i {
+            position: relative;
+            z-index: 2;
+            transition: transform 0.3s ease;
+        }
+
+        .btn-animated span {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Shimmer / shine effect */
+        .btn-animated::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 106, 0, 0.35), transparent);
+            transition: left 0.6s ease;
+            z-index: 1;
+        }
+
+        .btn-animated:hover::before {
+            left: 100%;
+        }
+
+        /* Primary (orange) variant */
+        .btn-animated.btn-primary {
+            background: #ff6a00;
+            color: #000000;
+            box-shadow: 0 10px 30px rgba(255, 106, 0, 0.45);
+        }
+
+        .btn-animated.btn-primary i {
+            color: #000000;
+        }
+
+        .btn-animated.btn-primary:hover {
+            background: #ff8c33;
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 18px 40px rgba(255, 106, 0, 0.65);
+        }
+
+        /* Black variant */
+        .btn-animated.btn-dark {
+            background: #000000;
+            color: white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 2px solid #ff6a00;
+        }
+
+        .btn-animated.btn-dark i {
+            color: #ff6a00;
+        }
+
+        .btn-animated.btn-dark:hover {
+            background: #1a1a1a;
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 18px 40px rgba(255, 106, 0, 0.35);
+            border-color: #ff8c33;
+        }
+
+        /* Outline variant */
+        .btn-animated.btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.35);
+            box-shadow: none;
+        }
+
+        .btn-animated.btn-outline i {
+            color: #ff6a00;
+        }
+
+        .btn-animated.btn-outline:hover {
+            border-color: #ff6a00;
+            background: rgba(255, 106, 0, 0.15);
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 12px 30px rgba(255, 106, 0, 0.25);
+        }
+
+        /* Pulse ring animation */
+        .btn-animated.btn-pulse {
+            animation: pulse-glow 2s infinite;
+        }
+
+        @keyframes pulse-glow {
+            0% {
+                box-shadow: 0 0 0 0 rgba(255, 106, 0, 0.6);
+            }
+            70% {
+                box-shadow: 0 0 0 18px rgba(255, 106, 0, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(255, 106, 0, 0);
+            }
+        }
+
+        /* Floating / bouncing animation for icons */
+        .btn-animated:hover i {
+            transform: translateX(4px);
+        }
+
+        .btn-animated .icon-bounce {
+            animation: bounce-icon 2s infinite;
+        }
+
+        @keyframes bounce-icon {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-3px); }
+        }
+
+        /* Gradient shift animation */
+        .btn-animated.btn-gradient {
+            background: linear-gradient(135deg, #ff6a00, #ff8c33, #ff6a00);
+            background-size: 200% 200%;
+            color: #000000;
+            animation: gradient-shift 3s ease infinite;
+        }
+
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .btn-animated.btn-gradient:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 18px 40px rgba(255, 106, 0, 0.65);
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            background: linear-gradient(145deg, #000000 0%, #1a1a1a 100%);
+            color: white;
+            padding: 90px 0 100px;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 4px solid #ff6a00;
+        }
+
+        .hero::after {
+            content: "📊";
+            font-size: 22rem;
+            position: absolute;
+            right: -40px;
+            bottom: -70px;
+            opacity: 0.05;
+            transform: rotate(8deg);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 650px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h2 {
+            font-size: 3.2rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 22px;
+        }
+
+        .hero h2 i {
+            color: #ff6a00;
+            margin-right: 8px;
+            animation: bounce-icon 3s infinite;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            opacity: 0.9;
+            margin-bottom: 36px;
+            color: #d0d0d0;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        /* ===== AUTH PAGES ===== */
+        .auth-page {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 24px;
+            background: linear-gradient(145deg, #111111 0%, #222222 100%);
+            position: relative;
+        }
+
+        .auth-page::before {
+            content: "💹";
+            position: absolute;
+            font-size: 22rem;
+            left: -80px;
+            top: -30px;
+            opacity: 0.03;
+            transform: rotate(-15deg);
+            pointer-events: none;
+        }
+
+        .auth-card {
+            background: #000000;
+            max-width: 480px;
+            width: 100%;
+            border-radius: 40px;
+            padding: 48px 40px;
+            box-shadow: 0 30px 60px rgba(255, 106, 0, 0.1);
+            border: 1px solid #ff6a00;
+            position: relative;
+            z-index: 2;
+            transition: transform 0.3s;
+        }
+
+        .auth-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 30px 60px rgba(255, 106, 0, 0.2);
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .auth-header .icon-circle {
+            background: #1a1a1a;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 18px;
+            animation: pulse-glow 3s infinite;
+            border: 2px solid #ff6a00;
+        }
+
+        .auth-header .icon-circle i {
+            font-size: 2.2rem;
+            color: #ff6a00;
+        }
+
+        .auth-header h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 6px;
+        }
+
+        .auth-header p {
+            color: #b0b0b0;
+            font-size: 1rem;
+        }
+
+        .auth-form .form-group {
+            margin-bottom: 22px;
+            position: relative;
+        }
+
+        .auth-form .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #e0e0e0;
+            font-size: 0.95rem;
+        }
+
+        .auth-form .form-group label i {
+            color: #ff6a00;
+            width: 20px;
+            margin-right: 6px;
+        }
+
+        .auth-form .form-group input {
+            width: 100%;
+            padding: 16px 18px;
+            border: 2px solid #333333;
+            border-radius: 50px;
+            font-size: 1rem;
+            background: #111111;
+            transition: all 0.2s;
+            outline: none;
+            color: #ffffff;
+        }
+
+        .auth-form .form-group input:focus {
+            border-color: #ff6a00;
+            background: #1a1a1a;
+            box-shadow: 0 0 0 4px rgba(255, 106, 0, 0.2);
+        }
+
+        .auth-form .form-group input::placeholder {
+            color: #666666;
+        }
+
+        .password-wrapper {
+            position: relative;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #888888;
+            cursor: pointer;
+            font-size: 1.1rem;
+            background: transparent;
+            border: none;
+            padding: 4px;
+        }
+
+        .toggle-password:hover {
+            color: #ff6a00;
+        }
+
+        .auth-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 28px;
+            font-size: 0.95rem;
+        }
+
+        .auth-options label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #b0b0b0;
+            cursor: pointer;
+        }
+
+        .auth-options input[type="checkbox"] {
+            accent-color: #ff6a00;
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .auth-options a {
+            color: #ff6a00;
+            text-decoration: none;
+            font-weight: 600;
+            border-bottom: 2px solid transparent;
+            transition: 0.2s;
+        }
+
+        .auth-options a:hover {
+            color: #ff8c33;
+            border-bottom-color: #ff8c33;
+        }
+
+        .btn-auth {
+            background: #ff6a00;
+            color: #000000;
+            border: none;
+            padding: 18px 24px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            width: 100%;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            letter-spacing: 0.3px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(255, 106, 0, 0.4);
+        }
+
+        .btn-auth::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .btn-auth:hover::before {
+            left: 100%;
+        }
+
+        .btn-auth:hover {
+            background: #ff8c33;
+            transform: translateY(-3px) scale(1.01);
+            box-shadow: 0 16px 32px rgba(255, 106, 0, 0.6);
+        }
+
+        .btn-auth i {
+            color: #000000;
+            font-size: 1.2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .btn-auth:hover i {
+            transform: translateX(4px);
+        }
+
+        .auth-footer {
+            margin-top: 30px;
+            text-align: center;
+            color: #b0b0b0;
+            font-size: 0.98rem;
+            border-top: 1px solid #333333;
+            padding-top: 24px;
+        }
+
+        .auth-footer a {
+            color: #ff6a00;
+            font-weight: 700;
+            text-decoration: none;
+            border-bottom: 2px solid #ff6a00;
+            transition: 0.2s;
+        }
+
+        .auth-footer a:hover {
+            color: #ff8c33;
+            border-bottom-color: #ff8c33;
+        }
+
+        .demo-hint {
+            background: #1a1a1a;
+            border-left: 5px solid #ff6a00;
+            padding: 14px 18px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            font-size: 0.9rem;
+            color: #d0d0d0;
+            animation: fadeIn 0.8s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .demo-hint i {
+            color: #ff6a00;
+            margin-right: 8px;
+        }
+
+        /* Footer note */
+        .footer-note {
+            background: #000000;
+            color: #888888;
+            padding: 20px 0;
+            text-align: center;
+            font-size: 0.95rem;
+            border-top: 3px solid #ff6a00;
+        }
+
+        .footer-note i {
+            color: #ff6a00;
+            margin: 0 4px;
+        }
+
+        /* ===== FLOATING SHAPES (decor) ===== */
+        .floating-shape {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0.06;
+            animation: float 12s infinite ease-in-out;
+        }
+
+        .shape-1 {
+            width: 300px;
+            height: 300px;
+            background: #ff6a00;
+            top: 10%;
+            right: 5%;
+            animation-delay: 0s;
+        }
+
+        .shape-2 {
+            width: 180px;
+            height: 180px;
+            background: #ff6a00;
+            bottom: 15%;
+            left: 8%;
+            animation-delay: -4s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -40px) scale(1.05); }
+            66% { transform: translate(-20px, 20px) scale(0.95); }
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 750px) {
+            .header-content {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            nav a {
+                margin: 0 12px;
+            }
+
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .auth-card {
+                padding: 32px 24px;
+            }
+
+            .auth-header h2 {
+                font-size: 1.7rem;
+            }
+
+            .btn-animated {
+                padding: 14px 28px;
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo h1 {
+                font-size: 1.4rem;
+            }
+
+            .hero h2 {
+                font-size: 1.9rem;
+            }
+
+            .auth-options {
+                flex-direction: column;
+                gap: 14px;
+                align-items: flex-start;
+            }
+
+            .auth-card {
+                padding: 28px 18px;
+            }
+
+            .btn-group {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .btn-animated {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <a href="#" class="logo" onclick="showPage('signin'); return false;">
+                <i class="fas fa-chart-line"></i>
+                <h1>Brayo <span>Trading Center</span></h1>
+            </a>
+            <nav>
+                <a href="#" onclick="showPage('signin'); return false;"><i class="fas fa-home"></i> Home</a>
+                <a href="#" onclick="showPage('login'); return false;"><i class="fas fa-sign-in-alt"></i> Log In</a>
+                <a href="#" onclick="showPage('signin'); return false;"><i class="fas fa-user-plus"></i> Sign In</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ========== SIGN IN PAGE ========== -->
+    <div id="signin-page" class="auth-page">
+        <!-- Floating decor shapes -->
+        <div class="floating-shape shape-1"></div>
+        <div class="floating-shape shape-2"></div>
+
+        <div class="auth-card">
+            <div class="auth-header">
+                <div class="icon-circle">
+                    <i class="fas fa-user-plus"></i>
+                </div>
+                <h2>Create account</h2>
+                <p>Join Brayo Trading Center — start trading in minutes.</p>
+            </div>
+
+            <div class="demo-hint">
+                <i class="fas fa-info-circle"></i> Demo: fill the form and click "Sign In" to preview.
+            </div>
+
+            <form class="auth-form" onsubmit="event.preventDefault(); alert('✅ Sign in successful (demo)! Welcome to Brayo Trading Center.');">
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i> Full name</label>
+                    <input type="text" placeholder="e.g. Brian Ochieng" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-envelope"></i> Email address</label>
+                    <input type="email" placeholder="you@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-lock"></i> Password</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="signin-password" placeholder="Create a strong password" required>
+                        <button type="button" class="toggle-password" onclick="togglePassword('signin-password', this)">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-check-circle"></i> Confirm password</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="signin-confirm" placeholder="Re-enter password" required>
+                        <button type="button" class="toggle-password" onclick="togglePassword('signin-confirm', this)">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="auth-options">
+                    <label>
+                        <input type="checkbox" required> I agree to the <a href="#" onclick="event.preventDefault(); alert('Terms & Conditions – demo only.');">Terms</a>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn-auth btn-pulse">
+                    <i class="fas fa-rocket icon-bounce"></i>
+                    <span>Sign In</span>
+                </button>
+
+                <div class="auth-footer">
+                    Already have an account?
+                    <a href="#" onclick="showPage('login'); return false;">Log In</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========== LOGIN PAGE ========== -->
+    <div id="login-page" class="auth-page" style="display: none;">
+        <div class="floating-shape shape-1"></div>
+        <div class="floating-shape shape-2"></div>
+
+        <div class="auth-card">
+            <div class="auth-header">
+                <div class="icon-circle">
+                    <i class="fas fa-sign-in-alt"></i>
+                </div>
+                <h2>Welcome back</h2>
+                <p>Log in to your Brayo Trading Center account.</p>
+            </div>
+
+            <div class="demo-hint">
+                <i class="fas fa-info-circle"></i> Demo: use any email & password to preview the dashboard.
+            </div>
+
+            <form class="auth-form" onsubmit="event.preventDefault(); alert('🔓 Logged in successfully (demo)! Redirecting to dashboard...');">
+                <div class="form-group">
+                    <label><i class="fas fa-envelope"></i> Email address</label>
+                    <input type="email" placeholder="you@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-lock"></i> Password</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="login-password" placeholder="Enter your password" required>
+                        <button type="button" class="toggle-password" onclick="togglePassword('login-password', this)">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="auth-options">
+                    <label>
+                        <input type="checkbox"> Remember me
+                    </label>
+                    <a href="#" onclick="event.preventDefault(); alert('Password reset link sent (demo).');">Forgot password?</a>
+                </div>
+
+                <button type="submit" class="btn-auth btn-gradient">
+                    <i class="fas fa-arrow-right-to-bracket icon-bounce"></i>
+                    <span>Log In</span>
+                </button>
+
+                <div class="auth-footer">
+                    Don't have an account?
+                    <a href="#" onclick="showPage('signin'); return false;">Sign In</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer note -->
+    <div class="footer-note">
+        <p>&copy; 2025 Brayo Trading Center <i class="fas fa-circle"></i> Trade smart. <i class="fas fa-chart-simple"></i></p>
+    </div>
+
+    <script>
+        // Page switcher: 'signin' or 'login'
+        function showPage(page) {
+            const signinPage = document.getElementById('signin-page');
+            const loginPage = document.getElementById('login-page');
+
+            if (page === 'signin') {
+                signinPage.style.display = 'flex';
+                loginPage.style.display = 'none';
+                document.querySelectorAll('nav a').forEach((a, i) => {
+                    a.style.color = i === 0 ? '#ff6a00' : '#e0e0e0';
+                });
+            } else if (page === 'login') {
+                signinPage.style.display = 'none';
+                loginPage.style.display = 'flex';
+                document.querySelectorAll('nav a').forEach((a, i) => {
+                    a.style.color = i === 1 ? '#ff6a00' : '#e0e0e0';
+                });
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Toggle password visibility
+        function togglePassword(inputId, button) {
+            const input = document.getElementById(inputId);
+            if (!input) return;
+            const icon = button.querySelector('i');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        }
+
+        // Initialize
+        window.onload = function() {
+            const navLinks = document.querySelectorAll('nav a');
+            if (navLinks.length >= 3) {
+                navLinks[0].style.color = '#ff6a00';
+            }
+            document.getElementById('signin-page').style.display = 'flex';
+            document.getElementById('login-page').style.display = 'none';
+        };
+    </script>
+
+</body>
+</html>
